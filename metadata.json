@@ -1,0 +1,6 @@
+{
+  "name": "CIVIC EYE",
+  "description": "Civic complaint reporting, tracking, heatmap visualization, and duplicate issue intelligence platform for Visakhapatnam.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-civic-navy: #0b2244;
+  --color-civic-navy-dark: #071936;
+  --color-civic-blue: #1663e6;
+  --color-civic-blue-hover: #1050c2;
+  --color-civic-sky: #eaf2fb;
+  --color-civic-canvas: #f1f6fc;
+  --color-civic-border: #dce7f5;
+  --color-civic-text: #0f2544;
+  --color-civic-muted: #5b6e87;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-civic-canvas);
+    color: var(--color-civic-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f3f7fc 0%, #ebf2fa 100%);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft civic surface shadow matching reference cards */
+.civic-card {
+  background-color: #ffffff;
+  border: 1px solid #e1ebf6;
+  box-shadow: 0 8px 28px -12px rgba(11, 34, 68, 0.08), 0 2px 6px -2px rgba(11, 34, 68, 0.04);
+}
+
+.civic-card-soft {
+  background-color: #ffffff;
+  border: 1px solid #e2ecf7;
+  box-shadow: 0 4px 16px -8px rgba(11, 34, 68, 0.06);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean custom scrollbars for drawers and tables */
+.civic-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.civic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.civic-scroll::-webkit-scrollbar-thumb {
+  background: #cbd8e8;
+  border-radius: 9999px;
+}
+.civic-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9fb4cf;
+}
+
+/* Subtle bell shake when new notifications arrive */
+@keyframes ce-bell-shake {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(12deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.animate-bell-shake {
+  animation: ce-bell-shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  transform-origin: top center;
+}
+
+/* Gentle radial pulse for heatmap critical/high incident hotspots */
+@keyframes ce-hotspot-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.68;
+  }
+}
+
+.animate-hotspot-pulse {
+  animation: ce-hotspot-pulse 3.6s ease-in-out infinite;
+}
+
+/* Subtle expanding ring for active heatmap incident markers */
+@keyframes ce-marker-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-marker-ring {
+  animation: ce-marker-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Gentle ambient background drift on login/register canvas */
+@keyframes ce-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.05);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ce-ambient-drift 16s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: ce-ambient-drift 20s ease-in-out infinite reverse;
+}
+
+/* Subtle card hover elevation helper */
+.civic-hover-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.civic-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -14px rgba(11, 34, 68, 0.14), 0 4px 10px -4px rgba(11, 34, 68, 0.06);
+  border-color: #cfe0f5;
+}
